@@ -1,5 +1,9 @@
 # 산업 표면 결함 이미지 분류
 
+[![CPU test suite](https://github.com/junwoo1206112/steel-surface-defect-classification/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/junwoo1206112/steel-surface-defect-classification/actions/workflows/ci.yml)
+
+GitHub Actions는 Python 3.12 CPU 환경에서 합성 fixture 기반 테스트를 실행합니다. 실데이터 재학습이나 GPU 평가 결과는 별도 실험 기록을 참고하세요.
+
 ## 20초 요약
 
 > **문제** — 공개 강재 표면 결함 이미지에서 데이터 중복과 누수로 인한 과대평가를 줄이는 재현 실험입니다.
