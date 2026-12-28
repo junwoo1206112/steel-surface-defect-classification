@@ -1,0 +1,1370 @@
+{
+  "scope": "NEU-CLS only; same-dataset seeds, one alternate split, synthetic input perturbations",
+  "fixed_split": [
+    {
+      "seed": 42,
+      "source_sha256": "fd1ae20842f1dc2e3319ff8260b70a63ac2a7f585a4b2874a209abe8397e2476",
+      "manifest_sha256": "3f579219ca729fc5cb6337b34a72e4e80b57e44ed683f3e5dbf9eaf547a2e69c",
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class": {
+        "crazing": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 45
+        },
+        "inclusion": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 45
+        },
+        "patches": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 45
+        },
+        "pitted_surface": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 45
+        },
+        "rolled-in_scale": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 45
+        },
+        "scratches": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 45
+        }
+      },
+      "confusion_matrix": [
+        [
+          45,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          45,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          45,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          45,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          45,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          45
+        ]
+      ]
+    },
+    {
+      "seed": 7,
+      "source_sha256": "d464fcc48d98e735cebab1be792167435935561148a25f72f497b5b459ff83d3",
+      "manifest_sha256": "3f579219ca729fc5cb6337b34a72e4e80b57e44ed683f3e5dbf9eaf547a2e69c",
+      "accuracy": 0.9962962962962963,
+      "macro_f1": 0.9962958389924682,
+      "per_class": {
+        "crazing": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 45
+        },
+        "inclusion": {
+          "precision": 1.0,
+          "recall": 0.9777777777777777,
+          "f1": 0.9887640449438202,
+          "support": 45
+        },
+        "patches": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 45
+        },
+        "pitted_surface": {
+          "precision": 0.9782608695652174,
+          "recall": 1.0,
+          "f1": 0.989010989010989,
+          "support": 45
+        },
+        "rolled-in_scale": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 45
+        },
+        "scratches": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 45
+        }
+      },
+      "confusion_matrix": [
+        [
+          45,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          44,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          45,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          45,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          45,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          45
+        ]
+      ]
+    },
+    {
+      "seed": 123,
+      "source_sha256": "1232e8f7f839026b8c9334bb64b0ca4194a170dcab11d02cf2a88a5681456940",
+      "manifest_sha256": "3f579219ca729fc5cb6337b34a72e4e80b57e44ed683f3e5dbf9eaf547a2e69c",
+      "accuracy": 0.9888888888888889,
+      "macro_f1": 0.9888861748900829,
+      "per_class": {
+        "crazing": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 45
+        },
+        "inclusion": {
+          "precision": 0.9772727272727273,
+          "recall": 0.9555555555555556,
+          "f1": 0.9662921348314607,
+          "support": 45
+        },
+        "patches": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 45
+        },
+        "pitted_surface": {
+          "precision": 0.9574468085106383,
+          "recall": 1.0,
+          "f1": 0.9782608695652174,
+          "support": 45
+        },
+        "rolled-in_scale": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 45
+        },
+        "scratches": {
+          "precision": 1.0,
+          "recall": 0.9777777777777777,
+          "f1": 0.9887640449438202,
+          "support": 45
+        }
+      },
+      "confusion_matrix": [
+        [
+          45,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          43,
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          45,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          45,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          45,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          44
+        ]
+      ]
+    },
+    {
+      "seed": 2026,
+      "source_sha256": "3f620e134fdf4a2dacf5ac43db6cfb1110217b961f7211708e85a1c3662a54ce",
+      "manifest_sha256": "3f579219ca729fc5cb6337b34a72e4e80b57e44ed683f3e5dbf9eaf547a2e69c",
+      "accuracy": 0.9888888888888889,
+      "macro_f1": 0.9888847717987922,
+      "per_class": {
+        "crazing": {
+          "precision": 0.9782608695652174,
+          "recall": 1.0,
+          "f1": 0.989010989010989,
+          "support": 45
+        },
+        "inclusion": {
+          "precision": 1.0,
+          "recall": 0.9555555555555556,
+          "f1": 0.9772727272727273,
+          "support": 45
+        },
+        "patches": {
+          "precision": 1.0,
+          "recall": 0.9777777777777777,
+          "f1": 0.9887640449438202,
+          "support": 45
+        },
+        "pitted_surface": {
+          "precision": 0.9574468085106383,
+          "recall": 1.0,
+          "f1": 0.9782608695652174,
+          "support": 45
+        },
+        "rolled-in_scale": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 45
+        },
+        "scratches": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 45
+        }
+      },
+      "confusion_matrix": [
+        [
+          45,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          43,
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          44,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          45,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          45,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          45
+        ]
+      ]
+    },
+    {
+      "seed": 3407,
+      "source_sha256": "f595196526a02ebc16123ab9b6168a717790a0e02a246eda6e2a74144bc2f2cb",
+      "manifest_sha256": "3f579219ca729fc5cb6337b34a72e4e80b57e44ed683f3e5dbf9eaf547a2e69c",
+      "accuracy": 0.9962962962962963,
+      "macro_f1": 0.9962958389924682,
+      "per_class": {
+        "crazing": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 45
+        },
+        "inclusion": {
+          "precision": 0.9782608695652174,
+          "recall": 1.0,
+          "f1": 0.989010989010989,
+          "support": 45
+        },
+        "patches": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 45
+        },
+        "pitted_surface": {
+          "precision": 1.0,
+          "recall": 0.9777777777777777,
+          "f1": 0.9887640449438202,
+          "support": 45
+        },
+        "rolled-in_scale": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 45
+        },
+        "scratches": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 45
+        }
+      },
+      "confusion_matrix": [
+        [
+          45,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          45,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          45,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          44,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          45,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          45
+        ]
+      ]
+    }
+  ],
+  "alternate_split": {
+    "seed": 7,
+    "source_sha256": "d0f64e2305ab017ae0fba170baab31eb669a33b7534a6c5e1b97970384e94c8e",
+    "manifest_sha256": "d08fb0d242aab40ec29ed0fe6c78dff5270f2d639d7d1fce6dac6d669bdc3a74",
+    "accuracy": 0.9962962962962963,
+    "macro_f1": 0.9962958389924682,
+    "per_class": {
+      "crazing": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 45
+      },
+      "inclusion": {
+        "precision": 1.0,
+        "recall": 0.9777777777777777,
+        "f1": 0.9887640449438202,
+        "support": 45
+      },
+      "patches": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 45
+      },
+      "pitted_surface": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 45
+      },
+      "rolled-in_scale": {
+        "precision": 0.9782608695652174,
+        "recall": 1.0,
+        "f1": 0.989010989010989,
+        "support": 45
+      },
+      "scratches": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 45
+      }
+    },
+    "confusion_matrix": [
+      [
+        45,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        44,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        45,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        45,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        45,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        45
+      ]
+    ]
+  },
+  "perturbation_source_sha256": "61a5b5581c4c9e7523da2e64ca62901481619e41c01ec11184c28eb6c108a181",
+  "perturbations": [
+    {
+      "num_samples": 270,
+      "accuracy": 1.0,
+      "confusion_matrix": [
+        [
+          45,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          45,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          45,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          45,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          45,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          45
+        ]
+      ],
+      "class_order": [
+        "crazing",
+        "inclusion",
+        "patches",
+        "pitted_surface",
+        "rolled-in_scale",
+        "scratches"
+      ],
+      "per_class_recall": {
+        "crazing": {
+          "support": 45,
+          "correct": 45,
+          "missed": 0,
+          "recall": 1.0
+        },
+        "inclusion": {
+          "support": 45,
+          "correct": 45,
+          "missed": 0,
+          "recall": 1.0
+        },
+        "patches": {
+          "support": 45,
+          "correct": 45,
+          "missed": 0,
+          "recall": 1.0
+        },
+        "pitted_surface": {
+          "support": 45,
+          "correct": 45,
+          "missed": 0,
+          "recall": 1.0
+        },
+        "rolled-in_scale": {
+          "support": 45,
+          "correct": 45,
+          "missed": 0,
+          "recall": 1.0
+        },
+        "scratches": {
+          "support": 45,
+          "correct": 45,
+          "missed": 0,
+          "recall": 1.0
+        }
+      },
+      "false_alarms_into_class": {
+        "crazing": 0,
+        "inclusion": 0,
+        "patches": 0,
+        "pitted_surface": 0,
+        "rolled-in_scale": 0,
+        "scratches": 0
+      },
+      "total_missed": 0,
+      "total_false_alarms": 0,
+      "config": "clean",
+      "kind": "clean",
+      "level": 0.0
+    },
+    {
+      "num_samples": 270,
+      "accuracy": 0.9667,
+      "confusion_matrix": [
+        [
+          45,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          42,
+          0,
+          2,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          45,
+          0,
+          0,
+          0
+        ],
+        [
+          3,
+          0,
+          0,
+          40,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          45,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          44
+        ]
+      ],
+      "class_order": [
+        "crazing",
+        "inclusion",
+        "patches",
+        "pitted_surface",
+        "rolled-in_scale",
+        "scratches"
+      ],
+      "per_class_recall": {
+        "crazing": {
+          "support": 45,
+          "correct": 45,
+          "missed": 0,
+          "recall": 1.0
+        },
+        "inclusion": {
+          "support": 45,
+          "correct": 42,
+          "missed": 3,
+          "recall": 0.9333
+        },
+        "patches": {
+          "support": 45,
+          "correct": 45,
+          "missed": 0,
+          "recall": 1.0
+        },
+        "pitted_surface": {
+          "support": 45,
+          "correct": 40,
+          "missed": 5,
+          "recall": 0.8889
+        },
+        "rolled-in_scale": {
+          "support": 45,
+          "correct": 45,
+          "missed": 0,
+          "recall": 1.0
+        },
+        "scratches": {
+          "support": 45,
+          "correct": 44,
+          "missed": 1,
+          "recall": 0.9778
+        }
+      },
+      "false_alarms_into_class": {
+        "crazing": 4,
+        "inclusion": 0,
+        "patches": 0,
+        "pitted_surface": 2,
+        "rolled-in_scale": 3,
+        "scratches": 0
+      },
+      "total_missed": 9,
+      "total_false_alarms": 9,
+      "config": "noise_sigma15",
+      "kind": "noise",
+      "level": 15.0
+    },
+    {
+      "num_samples": 270,
+      "accuracy": 0.4667,
+      "confusion_matrix": [
+        [
+          45,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          43,
+          1,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          45,
+          0,
+          0,
+          0
+        ],
+        [
+          24,
+          0,
+          0,
+          21,
+          0,
+          0
+        ],
+        [
+          45,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          30,
+          0,
+          1,
+          0,
+          0,
+          14
+        ]
+      ],
+      "class_order": [
+        "crazing",
+        "inclusion",
+        "patches",
+        "pitted_surface",
+        "rolled-in_scale",
+        "scratches"
+      ],
+      "per_class_recall": {
+        "crazing": {
+          "support": 45,
+          "correct": 45,
+          "missed": 0,
+          "recall": 1.0
+        },
+        "inclusion": {
+          "support": 45,
+          "correct": 1,
+          "missed": 44,
+          "recall": 0.0222
+        },
+        "patches": {
+          "support": 45,
+          "correct": 45,
+          "missed": 0,
+          "recall": 1.0
+        },
+        "pitted_surface": {
+          "support": 45,
+          "correct": 21,
+          "missed": 24,
+          "recall": 0.4667
+        },
+        "rolled-in_scale": {
+          "support": 45,
+          "correct": 0,
+          "missed": 45,
+          "recall": 0.0
+        },
+        "scratches": {
+          "support": 45,
+          "correct": 14,
+          "missed": 31,
+          "recall": 0.3111
+        }
+      },
+      "false_alarms_into_class": {
+        "crazing": 142,
+        "inclusion": 0,
+        "patches": 1,
+        "pitted_surface": 1,
+        "rolled-in_scale": 0,
+        "scratches": 0
+      },
+      "total_missed": 144,
+      "total_false_alarms": 144,
+      "config": "noise_sigma30",
+      "kind": "noise",
+      "level": 30.0
+    },
+    {
+      "num_samples": 270,
+      "accuracy": 0.7889,
+      "confusion_matrix": [
+        [
+          4,
+          0,
+          0,
+          41,
+          0,
+          0
+        ],
+        [
+          0,
+          45,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          44,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          44,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          13,
+          32,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          44
+        ]
+      ],
+      "class_order": [
+        "crazing",
+        "inclusion",
+        "patches",
+        "pitted_surface",
+        "rolled-in_scale",
+        "scratches"
+      ],
+      "per_class_recall": {
+        "crazing": {
+          "support": 45,
+          "correct": 4,
+          "missed": 41,
+          "recall": 0.0889
+        },
+        "inclusion": {
+          "support": 45,
+          "correct": 45,
+          "missed": 0,
+          "recall": 1.0
+        },
+        "patches": {
+          "support": 45,
+          "correct": 44,
+          "missed": 1,
+          "recall": 0.9778
+        },
+        "pitted_surface": {
+          "support": 45,
+          "correct": 44,
+          "missed": 1,
+          "recall": 0.9778
+        },
+        "rolled-in_scale": {
+          "support": 45,
+          "correct": 32,
+          "missed": 13,
+          "recall": 0.7111
+        },
+        "scratches": {
+          "support": 45,
+          "correct": 44,
+          "missed": 1,
+          "recall": 0.9778
+        }
+      },
+      "false_alarms_into_class": {
+        "crazing": 0,
+        "inclusion": 2,
+        "patches": 0,
+        "pitted_surface": 55,
+        "rolled-in_scale": 0,
+        "scratches": 0
+      },
+      "total_missed": 57,
+      "total_false_alarms": 57,
+      "config": "blur_r1",
+      "kind": "blur",
+      "level": 1.0
+    },
+    {
+      "num_samples": 270,
+      "accuracy": 0.3815,
+      "confusion_matrix": [
+        [
+          0,
+          15,
+          0,
+          30,
+          0,
+          0
+        ],
+        [
+          0,
+          45,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          35,
+          10,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          39,
+          0,
+          6,
+          0,
+          0
+        ],
+        [
+          0,
+          44,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          3,
+          0,
+          0,
+          0,
+          42
+        ]
+      ],
+      "class_order": [
+        "crazing",
+        "inclusion",
+        "patches",
+        "pitted_surface",
+        "rolled-in_scale",
+        "scratches"
+      ],
+      "per_class_recall": {
+        "crazing": {
+          "support": 45,
+          "correct": 0,
+          "missed": 45,
+          "recall": 0.0
+        },
+        "inclusion": {
+          "support": 45,
+          "correct": 45,
+          "missed": 0,
+          "recall": 1.0
+        },
+        "patches": {
+          "support": 45,
+          "correct": 10,
+          "missed": 35,
+          "recall": 0.2222
+        },
+        "pitted_surface": {
+          "support": 45,
+          "correct": 6,
+          "missed": 39,
+          "recall": 0.1333
+        },
+        "rolled-in_scale": {
+          "support": 45,
+          "correct": 0,
+          "missed": 45,
+          "recall": 0.0
+        },
+        "scratches": {
+          "support": 45,
+          "correct": 42,
+          "missed": 3,
+          "recall": 0.9333
+        }
+      },
+      "false_alarms_into_class": {
+        "crazing": 0,
+        "inclusion": 136,
+        "patches": 0,
+        "pitted_surface": 31,
+        "rolled-in_scale": 0,
+        "scratches": 0
+      },
+      "total_missed": 167,
+      "total_false_alarms": 167,
+      "config": "blur_r3",
+      "kind": "blur",
+      "level": 3.0
+    },
+    {
+      "num_samples": 270,
+      "accuracy": 0.9704,
+      "confusion_matrix": [
+        [
+          45,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          45,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          43,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          4,
+          0,
+          41,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          44,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          44
+        ]
+      ],
+      "class_order": [
+        "crazing",
+        "inclusion",
+        "patches",
+        "pitted_surface",
+        "rolled-in_scale",
+        "scratches"
+      ],
+      "per_class_recall": {
+        "crazing": {
+          "support": 45,
+          "correct": 45,
+          "missed": 0,
+          "recall": 1.0
+        },
+        "inclusion": {
+          "support": 45,
+          "correct": 45,
+          "missed": 0,
+          "recall": 1.0
+        },
+        "patches": {
+          "support": 45,
+          "correct": 43,
+          "missed": 2,
+          "recall": 0.9556
+        },
+        "pitted_surface": {
+          "support": 45,
+          "correct": 41,
+          "missed": 4,
+          "recall": 0.9111
+        },
+        "rolled-in_scale": {
+          "support": 45,
+          "correct": 44,
+          "missed": 1,
+          "recall": 0.9778
+        },
+        "scratches": {
+          "support": 45,
+          "correct": 44,
+          "missed": 1,
+          "recall": 0.9778
+        }
+      },
+      "false_alarms_into_class": {
+        "crazing": 0,
+        "inclusion": 8,
+        "patches": 0,
+        "pitted_surface": 0,
+        "rolled-in_scale": 0,
+        "scratches": 0
+      },
+      "total_missed": 8,
+      "total_false_alarms": 8,
+      "config": "brightness_0.6",
+      "kind": "brightness",
+      "level": 0.6
+    },
+    {
+      "num_samples": 270,
+      "accuracy": 0.9259,
+      "confusion_matrix": [
+        [
+          33,
+          0,
+          0,
+          12,
+          0,
+          0
+        ],
+        [
+          0,
+          45,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          45,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          7,
+          0,
+          38,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          44,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          45
+        ]
+      ],
+      "class_order": [
+        "crazing",
+        "inclusion",
+        "patches",
+        "pitted_surface",
+        "rolled-in_scale",
+        "scratches"
+      ],
+      "per_class_recall": {
+        "crazing": {
+          "support": 45,
+          "correct": 33,
+          "missed": 12,
+          "recall": 0.7333
+        },
+        "inclusion": {
+          "support": 45,
+          "correct": 45,
+          "missed": 0,
+          "recall": 1.0
+        },
+        "patches": {
+          "support": 45,
+          "correct": 45,
+          "missed": 0,
+          "recall": 1.0
+        },
+        "pitted_surface": {
+          "support": 45,
+          "correct": 38,
+          "missed": 7,
+          "recall": 0.8444
+        },
+        "rolled-in_scale": {
+          "support": 45,
+          "correct": 44,
+          "missed": 1,
+          "recall": 0.9778
+        },
+        "scratches": {
+          "support": 45,
+          "correct": 45,
+          "missed": 0,
+          "recall": 1.0
+        }
+      },
+      "false_alarms_into_class": {
+        "crazing": 0,
+        "inclusion": 7,
+        "patches": 0,
+        "pitted_surface": 13,
+        "rolled-in_scale": 0,
+        "scratches": 0
+      },
+      "total_missed": 20,
+      "total_false_alarms": 20,
+      "config": "brightness_1.4",
+      "kind": "brightness",
+      "level": 1.4
+    }
+  ],
+  "limits": "No external dataset, field deployment, or domain generalization validation."
+}

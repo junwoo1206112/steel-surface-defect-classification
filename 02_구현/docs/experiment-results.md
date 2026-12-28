@@ -187,3 +187,56 @@ T별 플래그 비율(0.60 미만, val 270장):
 - 완료 판정: 데모 스크린샷(증빙 문서 + SHA-256 일치), 폴더명 `steel-surface-defect-classification`, 문서 테스트 수 118.
 - reliability 실측값은 위 CUDA 실행으로 기록했으며, 새 checkpoint·분할·환경으로 재실행할 때는 이 절에 별도 실행일·해시를 추가한다.
 - 검증: `tests/test_handoff.py` 10개, 전체 pytest **128 passed**.
+
+## 15. 다중 seed·새 분할·입력 변형 조건 실험 (2026-12-28, 사전등록 실험)
+
+외부 평가 피드백("`1.0000`은 단일 데이터셋·단일 분할 결과")에 대응했다. 실험 설계·기대치·seed 선택 규칙·전체 보고 서약은 학습 실행 전에 [사전등록](preregistration-multiseed-2026-12-28.md)으로 고정했다. 환경은 §12의 seed-42 학습과 동일(Python 3.12.10, torch 2.13.0+cu126, RTX 3070, deterministic algorithms on)임을 실행 전 확인했다. **실행한 5개 seed를 전부 보고하며 누락·대체 없다.**
+
+### 15.1 조건별 결과 (test 270, 류별 45)
+
+| 조건 | 분할 | 훈련 seed | Accuracy | macro F1 | ECE | 오분류 내역 |
+|---|---|---|---|---|---|---|
+| A 기준선(기존) | seed 42 | 42 | 1.0000 | 1.0000 | 0.0040 | 없음 |
+| B 훈련 안정성 | seed 42 고정 | 7 | 0.9963 | 0.9963 | 0.0094 | inclusion→pitted_surface 1 |
+| B | seed 42 고정 | 123 | 0.9889 | 0.9889 | 0.0078 | inclusion→pitted_surface 2, scratches→inclusion 1 |
+| B | seed 42 고정 | 2026 | 0.9889 | 0.9889 | 0.0062 | inclusion→pitted_surface 2, patches→crazing 1 |
+| B | seed 42 고정 | 3407 | 0.9963 | 0.9963 | 0.0035 | pitted_surface→inclusion 1 |
+| C 새 분할 | **seed 7**(신규 manifest `d08fb0d2…`) | 7 | 0.9963 | 0.9963 | 0.0031 | inclusion→rolled-in_scale 1 |
+
+- 고정 분할 5개 seed 집계(`scripts/aggregate_seed_metrics.py`, 동일 manifest SHA `3f579219…` 강제): accuracy mean **0.9941**, 표본표준편차 **0.0050**, 범위 **0.9889–1.0000** (`data/artifacts/baseline/seed-metrics-summary.json`).
+- **해석: seed 42의 1.0000은 seed 간 분포의 상한 관측이지 대표값이 아니다.** 새 훈련 조건에서 최대 −1.11pp(0.9889), 새 분할 조건에서 −0.37pp(0.9963) 하락했다. clean 분할의 변동은 작지만 0이 아니며, 1.0000을 일반 성능으로 읽는 것은 이 표에서 이미 반증된다.
+- **반복 관찰된 약점: `inclusion`과 `pitted_surface`의 혼동.** `inclusion`→`pitted_surface` 방향은 3/5 seed, 반대 방향은 1/5 seed에서 나타났다(양방향 합계 4/5 seed). inclusion 재현율은 최저 0.9556(45건 중 2건 누락)까지 내려간다. 단일 seed 결과에서는 보이지 않던 패턴이다.
+
+### 15.2 입력 변형 조건의 per-class 혼동 (검증 270, seed-42 체크포인트, 결정론 변형)
+
+`scripts/perturbation_confusion.py`(신규, §9의 `ood_scan.py` 정확도와 정합)로 측정했다. 6류 분류에서 모든 오분류는 실제 클래스의 **누락**이자 예측 클래스로의 **오경보**다.
+
+| 변형 | Accuracy | 누락/오경보 총수 | 누락이 집중된 클래스 |
+|---|---|---|---|
+| clean | 1.0000 | 0/270 | — |
+| noise σ15 | 0.9667 | 9/270 | pitted_surface 5, inclusion 3, scratches 1 |
+| **noise σ30** | **0.4667** | **144/270** | **inclusion 44/45, rolled-in_scale 45/45, scratches 31, pitted_surface 24** |
+| blur r1 | 0.7889 | 57/270 | **crazing 41/45**, rolled-in_scale 13 |
+| **blur r3** | **0.3815** | **167/270** | **crazing 45/45, rolled-in_scale 45/45, pitted_surface 39, patches 35** |
+| brightness 0.6 | 0.9704 | 8/270 | pitted_surface 4, patches 2 |
+| brightness 1.4 | 0.9259 | 20/270 | crazing 12, pitted_surface 7 |
+
+- **해석: 새 데이터 조건에서의 성능 하락은 주로 입력 변형 축에서 발생한다.** σ30에서 inclusion·rolled-in_scale은 사실상 전멸(누락 44/45·45/45)하고, blur r1만으로 crazing 41/45가 누락된다. 미세 균열(crazing)과 개재물(inclusion)의 시각적 특징이 blur·noise에 가장 취약하다는 것은 강재 표면 검사 운영에서 입력 품질 게이트(§11)가 왜 선행 돼야 하는지의 근거다.
+- §10의 음성 결과(검증 분할에 맞춘 temperature scaling이 OOD 과신뢰를 악화)와 함께, 변형 조건의 과신뢰(σ30 평균 신뢰도 0.9506)는 보정만으로 해결되지 않는다.
+- 로컬 원시 데이터: `data/artifacts/baseline/seed-42/perturbation-confusion.json`(checkpoint와 함께 Git 제외). 공개 검토용 경로·개인 환경 정보 제거본: [다중 seed·새 분할·변형별 수치와 혼동행렬](evidence/multiseed-20261228.json). `scripts/export_public_multiseed_evidence.py`로 로컬 평가 산출물에서 재생성할 수 있다.
+
+### 15.3 평가 조건과 재현
+
+- 데이터: NEU-CLS 1,799장(중복 1장 제외, §6). 조건 A·B는 로컬 checkpoint와 SHA가 일치하는 manifest `3f579219…`(data/processed/manifest.csv), 조건 C는 신규 manifest `d08fb0d2…`(data/processed_split7/manifest.csv, `scripts/prepare_data.py --out-dir data/processed_split7 --seed 7`로 생성). 기존 Git 커밋의 기준선 manifest SHA는 `b495dd60…`이며 이미지 경로 접두사가 달랐다. 이번 작업에서 기준선 파일을 재생성해 Git diff에 포함했으므로 기존 커밋본을 불변으로 유지했다고 주장하지 않는다.
+- 프로토콜: §1과 동일(ResNet18 전이, SGD lr 0.01, 20 epochs, batch 32, 체크포인트는 검증 macro F1 최고 epoch).
+- seed 선택: 7·123·2026·3407·분할 7은 성능과 무관하게 2026-12-28 사전에 임의 선정(사전등록 §2). 실패 seed 없음.
+- 재현 명령:
+  ```powershell
+  python scripts/prepare_data.py --input data/raw/NEU-CLS --out-dir data/processed_split7 --seed 7
+  python -m defect_cls.train --experiment baseline --seed 7 --device cuda   # 123, 2026, 3407 동일
+  python -m defect_cls.train --experiment baseline --seed 7 --manifest data/processed_split7/manifest.csv --out-dir data/artifacts/split7 --device cuda
+  python -m defect_cls.evaluate --checkpoint data/artifacts/baseline/seed-7/checkpoint.pt --device cuda
+  python scripts/aggregate_seed_metrics.py --metrics data/artifacts/baseline/seed-{42,7,123,2026,3407}/test-metrics.json --out data/artifacts/baseline/seed-metrics-summary.json
+  python scripts/perturbation_confusion.py --checkpoint data/artifacts/baseline/seed-42/checkpoint.pt --device cuda
+  ```
+- **이 절이 말하지 않는 것:** 조건 B·C는 동일 데이터셋(NEU-CLS) 안의 훈련·분할 변동이며 외부 도메인 데이터가 아니다. 조건 D는 결정론 합성 변형이며 실제 현장 영상 잡음·초점 저하의 대표성을 입증하지 않는다. bootstrap CI(각 test-metrics.json)는 고정 test split 내 변동성만 추정한다. 전체 결과를 실제 현장 성능으로 해석하지 않는다.

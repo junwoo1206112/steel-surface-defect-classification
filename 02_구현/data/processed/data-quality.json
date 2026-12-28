@@ -1,6 +1,6 @@
 {
-  "input": "data/raw/NEU-CLS/NEU-CLS",
-  "scanned_root": "data/raw/NEU-CLS/NEU-CLS",
+  "input": "data/raw/NEU-CLS",
+  "scanned_root": "data/raw/NEU-CLS",
   "files_found": 1800,
   "entries_kept": 1800,
   "unique_entries": 1799,

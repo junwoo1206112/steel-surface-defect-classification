@@ -10,7 +10,7 @@ GitHub Actions는 Python 3.12 CPU 환경에서 합성 fixture 기반 테스트�
 >
 > **구현** — SHA-256 중복 제거 후 stratified 70/15/15 분할, ResNet18 전이학습, OpenCV 기반 입력 품질 진단·전처리 시각화와 보류 판단을 포함한 Streamlit 데모, ECE·Brier·NLL·risk-coverage·bootstrap 기반 신뢰도 평가 도구를 구현했습니다.
 >
-> **결과** — NEU-CLS **1,799장**, seed=42 단일 split에서 test Accuracy·macro F1 **1.0000**, ECE **0.003993**·Brier **0.002065**·NLL **0.004671**(고정 test split 진단), 테스트 **128개 통과**입니다. 실제 현장 일반화 성능은 검증하지 않았습니다.
+> **결과** — NEU-CLS **1,799장**. seed=42 단일 split에서 test Accuracy·macro F1 **1.0000**(ECE 0.003993). **2026-12-28 사전등록 다중 조건 실험**에서는 훈련 seed 5개(42·7·123·2026·3407)의 고정 분할 accuracy가 **0.9889~1.0000**(평균 0.9941·표준편차 0.0050), 새 분할(seed 7)에서 **0.9963**, 입력 변형에서는 σ30 노이즈 **0.4667**·blur r3 **0.3815**로 강등됐다(inclusion·rolled-in_scale·crazing 순으로 취약). 1.0000은 seed 간 분포의 상한 관측이지 대표값이 아니다. 테스트 **128개 통과**. 실제 현장 일반화 성능은 검증하지 않았다.
 >
 > **실행** — [설치·학습·Streamlit 실행 방법](#실행)과 [실험 결과](02_구현/docs/experiment-results.md)를 확인할 수 있습니다.
 
@@ -31,12 +31,12 @@ GitHub Actions는 Python 3.12 CPU 환경에서 합성 fixture 기반 테스트�
 | 데이터 | NEU-CLS 1,800장 검증 후 중복 1장 제외, **1,799장** 사용 |
 | 분할 | Stratified 70/15/15, seed=42 |
 | 모델 | ImageNet 사전학습 ResNet18 |
-| 평가 | baseline·증강 모두 test Accuracy / macro F1 **1.0000** |
+| 평가 | seed 42: test Accuracy / macro F1 1.0000. 다중 조건(§15): 훈련 seed 5개 0.9889~1.0000, 새 분할 0.9963, 입력 변형 0.3815~0.9704 |
 | 신뢰도 | baseline test 270장: ECE **0.003993**, Brier **0.002065**, NLL **0.004671**; bootstrap CI는 고정 split 내 표본 변동만 표현 |
-| 재현성 | seed=42 재실행에서 epoch별·test 지표 일치 |
+| 재현성 | seed=42 재실행에서 epoch별·test 지표 일치; 2026-12-28 다중 seed·새 분할·변형 실험은 사전등록 후 전 seed 보고 |
 | 테스트 | 합성 fixture와 CPU smoke test를 포함한 **128개 통과** (2026-11-14) |
 
-> 1.0000은 단일 split·seed의 포화 벤치마크 관측값입니다. 실제 현장 성능이나 도메인 일반화 성능을 의미하지 않습니다.
+> 1.0000은 단일 split·seed의 포화 벤치마크 관측값입니다. 2026-12-28 사전등록 실험([실험 결과 §15](02_구현/docs/experiment-results.md))에서 같은 프로토콜의 다른 seed는 0.9889~0.9963, 새 분할은 0.9963, 입력 변형(σ30·blur r3)은 0.4667·0.3815로 측정됐습니다. 실제 현장 성능이나 도메인 일반화 성능을 의미하지 않습니다.
 
 ## 핵심 검증
 
